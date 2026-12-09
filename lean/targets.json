@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-152329-33A5-BourinPositiveMapSubadditivityQ1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $j$, let $M_j(\\mathbb C)$ be the algebra of complex $j\\times j$ matrices and let $F_j=\\{X\\in M_j(\\mathbb C):0\\preceq X\\preceq I_j\\}$, using the Löwner order. A symmetric norm is a norm with $\\|UXV\\|=\\|X\\|$ for all matrices $X$ and all unitaries $U,V$ of the same size.\n\nLet $n,k$ be positive integers and let $\\Phi:M_n(\\mathbb C)\\to M_k(\\mathbb C)$ be a positive complex-linear map. Suppose that $\\Phi^{-1}(F_k)\\subseteq F_n$, with the preimage taken over all of $M_n(\\mathbb C)$. Does\n$$\\bigl\\|f(\\Phi(M))\\bigr\\|\\ \\le\\ \\bigl\\|\\Phi(f(M))\\bigr\\|$$\nhold for every $M\\succeq 0$ in $M_n(\\mathbb C)$, every symmetric norm on $M_k(\\mathbb C)$, and every concave function $f:[0,\\infty)\\to[0,\\infty)$? On positive semidefinite matrices, $f$ acts by applying it to the eigenvalues.",
+          "title": "Bourin’s Question 1 on positive linear maps and matrix subadditivity",
+          "value": "The question tests whether reflecting positive contractions suffices to extend the concave-function inequality for expansive congruences to positive linear maps."
+        },
+        "zh": {
+          "statement": "对每个正整数 $j$，记 $M_j(\\mathbb C)$ 为 $j\\times j$ 复矩阵代数，记 $F_j=\\{X\\in M_j(\\mathbb C):0\\preceq X\\preceq I_j\\}$，其中 $\\preceq$ 表示 Löwner 序。对称范数满足 $\\|UXV\\|=\\|X\\|$，其中 $X$ 为任意矩阵，$U,V$ 为同阶酉矩阵。\n\n设 $n,k$ 为正整数，$\\Phi:M_n(\\mathbb C)\\to M_k(\\mathbb C)$ 为正的复线性映射。假设 $\\Phi^{-1}(F_k)\\subseteq F_n$，其中原像取自整个 $M_n(\\mathbb C)$。对 $M_n(\\mathbb C)$ 中每个 $M\\succeq 0$、$M_k(\\mathbb C)$ 上每个对称范数，以及每个凹函数 $f:[0,\\infty)\\to[0,\\infty)$，下式是否成立？\n$$\\bigl\\|f(\\Phi(M))\\bigr\\|\\ \\le\\ \\bigl\\|\\Phi(f(M))\\bigr\\|$$\n$f$ 在半正定矩阵上的作用由对其特征值逐一应用 $f$ 给出。",
+          "title": "Bourin 的矩阵次可加性问题 1（正线性映射）",
+          "value": "此题考察正收缩矩阵的原像条件，是否足以把扩张合同变换的凹函数范数不等式推广到正线性映射。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Bourin"
+        ],
+        "locator": "Section 1, Question 1, PDF p. 3. The introduction on PDF p. 1 specifies complex matrices and two-sided unitary invariance.",
+        "path": "README.md",
+        "prior_credit": "Bourin posed Question 1 in arXiv:0805.1954v1. The pinned TrureTuring formalization records a counterexample with a positive map from one-by-one to two-by-two matrices.",
+        "revision": "2df042fe80e3d3bccf4fdc4e513045377d2b1677",
+        "sha256": "063e9d4943edf1d1682d03ef421435bc2159a0109db72ca0e6ed8239142a3137"
+      },
+      "state": "preparing",
+      "target_digest": "fc13ab83f7e86009528bc1b09a4d17d7404baeade71991075c8dab44df7c9655"
+    }
+  }
 }
