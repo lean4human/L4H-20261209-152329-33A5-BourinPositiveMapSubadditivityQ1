@@ -24,6 +24,30 @@
           "value": "此题考察正收缩矩阵的原像条件，是否足以把扩张合同变换的凹函数范数不等式推广到正线性映射。"
         }
       },
+      "review": {
+        "boundary_cases": "Sizes one and larger are included. The closed Löwner intervals admit both endpoints, semidefiniteness admits singular inputs and zero, and Set.Ici 0 includes the endpoint value f(0).",
+        "correspondence": {
+          "conclusion": "The norm of the function applied after the map is at most the norm of the map applied after the function. Both terms use the same symmetric norm on the output algebra.",
+          "correspondence": "The frozen README spells out the paper’s positive-contraction sets and eigenvalue interpretation. The Lean binders, premise arrows and final comparison realize the affirmative proposition asked in the paper.",
+          "definitions": "The Löwner interval from zero to the identity represents the positive non-expansive matrices. The bundled norm gives the norm axioms and left and right unitary invariance. Functional calculus applies the scalar function to the eigenvalues of each positive semidefinite matrix.",
+          "hypotheses": "The target uses positive finite input and output sizes, a complex-linear map preserving positive semidefiniteness, the full-domain preimage inclusion, a positive semidefinite input, a symmetric output norm, and a nonnegative concave function on the closed half-line.",
+          "reviewer": "site-review-Jiud3BY1L75Lerx9lV2HY3-JXWxHegtngwxpHrxMmVw",
+          "scope": "The registration records the universal affirmative proposition of Question 1 as posed in the 2008 preprint. Question 2 introduces a lifting and has its own source location. The later counterexample receives separate credit.",
+          "source_statement": "ArXiv:0805.1954v1, Section 1, PDF and printed page 3, asks the implication in Question 1. Page 1 identifies complex matrices and defines symmetric norms by two-sided unitary invariance."
+        },
+        "dependencies": "The frozen imports provide convexity and matrix order through Mathlib. The target uses the matrix Löwner order, set preimage, unitary group, real concavity and continuous functional calculus. The target itself is independent of the later refutation module.",
+        "domains": "Matrix(Fin n, Fin n, ℂ) and Matrix(Fin k, Fin k, ℂ) model the two complex matrix algebras. The real function is constrained and evaluated on the nonnegative half-line where the input spectra lie.",
+        "evidence": {
+          "audit_sha256": "0c56c8ed643b84cea8b8c618f745a3c230d995aa0ff55cc979fa696cf9c84432",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aa12133c7c4547fd724d0afe6d5b9284f4f200124c30e0b4266d5fd46f34043c"
+        },
+        "nonvacuity": "At every positive size the identity map is complex-linear and positive and reflects its positive-contraction interval. Frobenius norms and the constant-zero function furnish admissible choices.",
+        "preparer": "site-publication-2df042fe80e3d3bccf4fdc4e513045377d2b1677",
+        "reviewer": "site-review-Jiud3BY1L75Lerx9lV2HY3-JXWxHegtngwxpHrxMmVw",
+        "source_sha256": "063e9d4943edf1d1682d03ef421435bc2159a0109db72ca0e6ed8239142a3137",
+        "target_digest": "fc13ab83f7e86009528bc1b09a4d17d7404baeade71991075c8dab44df7c9655"
+      },
       "source": {
         "authors": [
           "Jean-Christophe Bourin"
@@ -34,7 +58,7 @@
         "revision": "2df042fe80e3d3bccf4fdc4e513045377d2b1677",
         "sha256": "063e9d4943edf1d1682d03ef421435bc2159a0109db72ca0e6ed8239142a3137"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fc13ab83f7e86009528bc1b09a4d17d7404baeade71991075c8dab44df7c9655"
     }
   }

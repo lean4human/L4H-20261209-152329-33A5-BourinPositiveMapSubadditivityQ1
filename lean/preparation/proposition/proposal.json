@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,k$ be positive integers and let $\\Phi:M_n(\\mathbb C)\\to M_k(\\mathbb C)$ be a positive complex-linear map.",
+      "id": "positive-linear-map",
+      "lean_fragment": "∀ (n k : ℕ), 0 < n → 0 < k →\n    ∀ (Φ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin k) (Fin k) ℂ),\n      (∀ X, 0 ≤ X → 0 ≤ Φ X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that $\\Phi^{-1}(F_k)\\subseteq F_n$, with the preimage taken over all of $M_n(\\mathbb C)$.",
+      "id": "contraction-preimage",
+      "lean_fragment": "Φ ⁻¹' {X | 0 ≤ X ∧ X ≤ 1} ⊆ {X | 0 ≤ X ∧ X ≤ 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $M\\succeq 0$ in $M_n(\\mathbb C)$",
+      "id": "semidefinite-input",
+      "lean_fragment": "∀ (M : Matrix (Fin n) (Fin n) ℂ), 0 ≤ M →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A symmetric norm is a norm with $\\|UXV\\|=\\|X\\|$ for all matrices $X$ and all unitaries $U,V$ of the same size.",
+      "id": "symmetric-norm",
+      "lean_fragment": "structure BourinQuestionOne.SymmetricNorm (k : ℕ) where\n  N : Matrix (Fin k) (Fin k) ℂ → ℝ\n  nonneg : ∀ X, 0 ≤ N X\n  eq_zero_iff : ∀ X, N X = 0 ↔ X = 0\n  add_le : ∀ X Y, N (X + Y) ≤ N X + N Y\n  smul_eq : ∀ (c : ℂ) X, N (c • X) = ‖c‖ * N X\n  unitary_invariant : ∀ U V X, U ∈ Matrix.unitaryGroup (Fin k) ℂ →\n    V ∈ Matrix.unitaryGroup (Fin k) ℂ → N (U * X * V) = N X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every concave function $f:[0,\\infty)\\to[0,\\infty)$",
+      "id": "nonnegative-concave-function",
+      "lean_fragment": "ConcaveOn ℝ (Set.Ici 0) f → (∀ x, 0 ≤ x → 0 ≤ f x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\bigl\\|f(\\Phi(M))\\bigr\\|\\ \\le\\ \\bigl\\|\\Phi(f(M))\\bigr\\|$$",
+      "id": "norm-inequality",
+      "lean_fragment": "N.N (cfc f (Φ M)) ≤ N.N (Φ (cfc f M))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2df042fe80e3d3bccf4fdc4e513045377d2b1677",
+  "reading": {
+    "en": {
+      "contribution": "The target states the universal implication in Question 1 for complex matrix algebras, with the full-domain preimage hypothesis and the same symmetric norm on both sides.",
+      "credit": "Jean-Christophe Bourin posed Question 1 in arXiv:0805.1954v1, Section 1, page 3. The later TrureTuring counterexample has separate attribution and uses matrix sizes one and two.",
+      "motivation": "Bourin asks whether reflecting positive contractions suffices to extend the concave-function norm inequalities for expansive congruences to positive linear maps.",
+      "statement": "For each positive integer $j$, let $M_j(\\mathbb C)$ be the algebra of complex $j\\times j$ matrices and let $F_j=\\{X\\in M_j(\\mathbb C):0\\preceq X\\preceq I_j\\}$, using the Löwner order. A symmetric norm is a norm with $\\|UXV\\|=\\|X\\|$ for all matrices $X$ and all unitaries $U,V$ of the same size.\n\nLet $n,k$ be positive integers and let $\\Phi:M_n(\\mathbb C)\\to M_k(\\mathbb C)$ be a positive complex-linear map. Suppose that $\\Phi^{-1}(F_k)\\subseteq F_n$, with the preimage taken over all of $M_n(\\mathbb C)$. Does\n$$\\bigl\\|f(\\Phi(M))\\bigr\\|\\ \\le\\ \\bigl\\|\\Phi(f(M))\\bigr\\|$$\nhold for every $M\\succeq 0$ in $M_n(\\mathbb C)$, every symmetric norm on $M_k(\\mathbb C)$, and every concave function $f:[0,\\infty)\\to[0,\\infty)$? On positive semidefinite matrices, $f$ acts by applying it to the eigenvalues.",
+      "title": "Bourin’s Question 1 on positive linear maps and matrix subadditivity"
+    },
+    "zh": {
+      "contribution": "冻结命题陈述问题 1 的全称蕴涵，覆盖复矩阵代数的整个定义域，并在不等式两侧使用同一个对称范数。",
+      "credit": "Jean-Christophe Bourin 在 2008 年预印本 arXiv:0805.1954v1 第 1 节第 3 页提出问题 1。后续一阶到二阶矩阵的反例归于 TrureTuring。",
+      "motivation": "Bourin 询问正收缩矩阵的原像条件能否将扩张合同变换的凹函数范数不等式推广到正线性映射。",
+      "statement": "对每个正整数 $j$，记 $M_j(\\mathbb C)$ 为 $j\\times j$ 复矩阵代数，记 $F_j=\\{X\\in M_j(\\mathbb C):0\\preceq X\\preceq I_j\\}$，其中 $\\preceq$ 表示 Löwner 序。对称范数满足 $\\|UXV\\|=\\|X\\|$，其中 $X$ 为任意矩阵，$U,V$ 为同阶酉矩阵。\n\n设 $n,k$ 为正整数，$\\Phi:M_n(\\mathbb C)\\to M_k(\\mathbb C)$ 为正的复线性映射。假设 $\\Phi^{-1}(F_k)\\subseteq F_n$，其中原像取自整个 $M_n(\\mathbb C)$。对 $M_n(\\mathbb C)$ 中每个 $M\\succeq 0$、$M_k(\\mathbb C)$ 上每个对称范数，以及每个凹函数 $f:[0,\\infty)\\to[0,\\infty)$，下式是否成立？\n$$\\bigl\\|f(\\Phi(M))\\bigr\\|\\ \\le\\ \\bigl\\|\\Phi(f(M))\\bigr\\|$$\n$f$ 在半正定矩阵上的作用由对其特征值逐一应用 $f$ 给出。",
+      "title": "Bourin 的矩阵次可加性问题 1（正线性映射）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-152329-33A5-BourinPositiveMapSubadditivityQ1",
+  "review_scope": {
+    "boundary_cases": "Sizes one and larger are included. The closed Löwner intervals admit both endpoints, semidefiniteness admits singular inputs and zero, and Set.Ici 0 includes the endpoint value f(0).",
+    "correspondence": {
+      "conclusion": "The norm of the function applied after the map is at most the norm of the map applied after the function. Both terms use the same symmetric norm on the output algebra.",
+      "correspondence": "The frozen README spells out the paper’s positive-contraction sets and eigenvalue interpretation. The Lean binders, premise arrows and final comparison realize the affirmative proposition asked in the paper.",
+      "definitions": "The Löwner interval from zero to the identity represents the positive non-expansive matrices. The bundled norm gives the norm axioms and left and right unitary invariance. Functional calculus applies the scalar function to the eigenvalues of each positive semidefinite matrix.",
+      "hypotheses": "The target uses positive finite input and output sizes, a complex-linear map preserving positive semidefiniteness, the full-domain preimage inclusion, a positive semidefinite input, a symmetric output norm, and a nonnegative concave function on the closed half-line.",
+      "reviewer": "site-review-Jiud3BY1L75Lerx9lV2HY3-JXWxHegtngwxpHrxMmVw",
+      "scope": "The registration records the universal affirmative proposition of Question 1 as posed in the 2008 preprint. Question 2 introduces a lifting and has its own source location. The later counterexample receives separate credit.",
+      "source_statement": "ArXiv:0805.1954v1, Section 1, PDF and printed page 3, asks the implication in Question 1. Page 1 identifies complex matrices and defines symmetric norms by two-sided unitary invariance."
+    },
+    "dependencies": "The frozen imports provide convexity and matrix order through Mathlib. The target uses the matrix Löwner order, set preimage, unitary group, real concavity and continuous functional calculus. The target itself is independent of the later refutation module.",
+    "domains": "Matrix(Fin n, Fin n, ℂ) and Matrix(Fin k, Fin k, ℂ) model the two complex matrix algebras. The real function is constrained and evaluated on the nonnegative half-line where the input spectra lie.",
+    "nonvacuity": "At every positive size the identity map is complex-linear and positive and reflects its positive-contraction interval. Frobenius norms and the constant-zero function furnish admissible choices.",
+    "preparer": "site-publication-2df042fe80e3d3bccf4fdc4e513045377d2b1677",
+    "reviewer": "site-review-Jiud3BY1L75Lerx9lV2HY3-JXWxHegtngwxpHrxMmVw",
+    "source_sha256": "063e9d4943edf1d1682d03ef421435bc2159a0109db72ca0e6ed8239142a3137",
+    "target_digest": "fc13ab83f7e86009528bc1b09a4d17d7404baeade71991075c8dab44df7c9655"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Christophe Bourin"
+    ],
+    "locator": "Section 1, Question 1, PDF p. 3. The introduction on PDF p. 1 specifies complex matrices and two-sided unitary invariance.",
+    "path": "README.md",
+    "prior_credit": "Bourin posed Question 1 in arXiv:0805.1954v1. The pinned TrureTuring formalization records a counterexample with a positive map from one-by-one to two-by-two matrices.",
+    "revision": "2df042fe80e3d3bccf4fdc4e513045377d2b1677",
+    "sha256": "063e9d4943edf1d1682d03ef421435bc2159a0109db72ca0e6ed8239142a3137"
+  },
+  "source_digest": "063e9d4943edf1d1682d03ef421435bc2159a0109db72ca0e6ed8239142a3137",
+  "sources": {
+    "README.md": {
+      "sha256": "063e9d4943edf1d1682d03ef421435bc2159a0109db72ca0e6ed8239142a3137"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Convex.Function\nimport Mathlib.Analysis.Matrix.Order\n\nopen scoped MatrixOrder ComplexOrder\n\n/-- A symmetric norm on complex square matrices, invariant under left and right unitaries. -/\nstructure BourinQuestionOne.SymmetricNorm (k : ℕ) where\n  N : Matrix (Fin k) (Fin k) ℂ → ℝ\n  nonneg : ∀ X, 0 ≤ N X\n  eq_zero_iff : ∀ X, N X = 0 ↔ X = 0\n  add_le : ∀ X Y, N (X + Y) ≤ N X + N Y\n  smul_eq : ∀ (c : ℂ) X, N (c • X) = ‖c‖ * N X\n  unitary_invariant : ∀ U V X, U ∈ Matrix.unitaryGroup (Fin k) ℂ →\n    V ∈ Matrix.unitaryGroup (Fin k) ℂ → N (U * X * V) = N X\n\n/-- The universal implication asked for in Bourin's Question 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 0 < n → 0 < k →\n    ∀ (Φ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin k) (Fin k) ℂ),\n      (∀ X, 0 ≤ X → 0 ≤ Φ X) →\n      Φ ⁻¹' {X | 0 ≤ X ∧ X ≤ 1} ⊆ {X | 0 ≤ X ∧ X ≤ 1} →\n      ∀ (M : Matrix (Fin n) (Fin n) ℂ), 0 ≤ M →\n        ∀ (N : BourinQuestionOne.SymmetricNorm k) (f : ℝ → ℝ),\n          ConcaveOn ℝ (Set.Ici 0) f → (∀ x, 0 ≤ x → 0 ≤ f x) →\n          N.N (cfc f (Φ M)) ≤ N.N (Φ (cfc f M))\n",
+    "state": "preparing",
+    "target_digest": "fc13ab83f7e86009528bc1b09a4d17d7404baeade71991075c8dab44df7c9655"
+  },
+  "target_id": "proposition"
+}
