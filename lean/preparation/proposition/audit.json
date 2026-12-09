@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive dimensions start at one, and the positivity premise covers singular matrices, including the zero matrix.",
+      "clause": "positive-linear-map",
+      "conclusion": "For each map satisfying these premises and the preimage condition, the proposed inequality must hold for all the subsequent choices.",
+      "definitions": "The matrix type uses Fin indices over the complex numbers. Positivity means preservation of the Löwner-positive cone.",
+      "dependencies": "The map binder uses Mathlib complex LinearMap, and the scoped matrix order supplies the two positive cones.",
+      "hypotheses": "The two size premises implement positive dimensions. The first map premise sends every positive semidefinite input to a positive semidefinite output.",
+      "nonvacuity": "For equal positive sizes the identity map is a complex-linear positive map that also satisfies the following preimage premise.",
+      "quantifiers": "Both finite sizes and every complex-linear map between their matrix algebras are universally quantified.",
+      "scope_and_credit": "Question 1 on page 3 supplies the positive-map hypothesis. Page 1 of Bourin’s preprint specifies that the matrices are complex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities are weak at both zero and the identity. Equality of the two sets satisfies the paper’s inclusion convention.",
+      "clause": "contraction-preimage",
+      "conclusion": "The inclusion supplies a premise for the final norm comparison and points from output contraction membership to input contraction membership.",
+      "definitions": "A positive non-expansive matrix is precisely a positive semidefinite matrix bounded above by the identity in the Löwner order.",
+      "dependencies": "Set preimage and inclusion express reflection. The scoped matrix order and the matrix identity express the interval endpoints.",
+      "hypotheses": "The preimage ranges over all complex matrices of input size, with positivity of the image and the upper bound by the identity combined in its membership test.",
+      "nonvacuity": "For the identity map the preimage of the output interval is exactly the input interval, so the subset premise has instances.",
+      "quantifiers": "For every matrix in the domain, if its image lies in the output interval then the input lies in the input interval.",
+      "scope_and_credit": "This is the inverse-image condition in Bourin’s Question 1, page 3. The lifting in Question 2 belongs to its own implication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero, positive definite matrices, and singular positive semidefinite matrices are all included in the input range.",
+      "clause": "semidefinite-input",
+      "conclusion": "Each selected semidefinite M gives the two function-calculus inputs M and Φ(M) in the displayed inequality.",
+      "definitions": "The scoped comparison 0 ≤ M is matrix positive semidefiniteness in the Löwner order, which is the paper’s convention for M ≥ 0.",
+      "dependencies": "Mathlib matrix order handles semidefiniteness, which supplies self-adjointness and a nonnegative spectrum for the matrix functional calculus.",
+      "hypotheses": "The premise applies to M, and the map-positivity premise separately gives positive semidefiniteness of Φ(M).",
+      "nonvacuity": "The zero matrix and identity matrix are positive semidefinite for every positive input dimension.",
+      "quantifiers": "Every matrix of the domain size is quantified, and the implication restricts the inequality to the positive semidefinite ones.",
+      "scope_and_credit": "Bourin uses M ≥ 0 in Question 1 on page 3. The beginning of Section 1 identifies ≥ 0 as positive semidefiniteness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The norm evaluates to zero exactly on the zero matrix and the invariance condition includes the identity unitaries.",
+      "clause": "symmetric-norm",
+      "conclusion": "The same norm evaluation is used on f(Φ(M)) and Φ(f(M)), since both matrices are in the output algebra.",
+      "definitions": "The bundle gives a nonnegative real norm, definiteness, the triangle inequality, complex absolute homogeneity, and invariance under two-sided unitary multiplication.",
+      "dependencies": "The structure uses Mathlib matrix multiplication, complex scalar multiplication and the unitary group of the square matrix algebra.",
+      "hypotheses": "Membership in Matrix.unitaryGroup is imposed for U and V, both of output size k, with the norm axioms required of the same evaluation function N.",
+      "nonvacuity": "The Frobenius norm is a symmetric norm on every positive finite size and is one of the norms covered by this quantifier.",
+      "quantifiers": "The theorem takes every bundled symmetric norm on the output algebra. Its invariance ranges over every matrix and both independently chosen unitaries.",
+      "scope_and_credit": "Bourin specifies two-sided unitary invariance on page 1 and asks for all such norms in Question 1 on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is in the scalar domain, and f(0) is constrained only by the stated conditions. Finite spectra permit spectral evaluation even for functions discontinuous at zero on the half-line.",
+      "clause": "nonnegative-concave-function",
+      "conclusion": "Each admissible f is applied by spectral calculus first to Φ(M) on the left and first to M inside the map on the right.",
+      "definitions": "Set.Ici 0 is the closed nonnegative half-line. ConcaveOn imposes scalar concavity there and the pointwise premise ensures nonnegative values there.",
+      "dependencies": "Mathlib ConcaveOn and Set.Ici specify the scalar conditions. The matrices supplied to cfc have finite nonnegative spectra.",
+      "hypotheses": "Concavity and nonnegativity are the two function premises. The total real function is used through its restriction to the nonnegative half-line.",
+      "nonvacuity": "The constant-zero and constant-one functions meet both premises over the entire closed half-line.",
+      "quantifiers": "Every real function with the two stated properties on the closed nonnegative half-line is covered by the conclusion.",
+      "scope_and_credit": "Question 1 on page 3 asks all nonnegative concave functions on the positive half-line, with the closed endpoint convention established in the introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For singular inputs the calculus uses the actual value f(0). Equality is included because the target uses a weak norm inequality.",
+      "clause": "norm-inequality",
+      "conclusion": "The left side applies Φ then f, the right side applies f then Φ, and Lean retains the displayed weak ≤ in that order.",
+      "definitions": "For the semidefinite inputs to cfc, the finite real spectrum gives eigenvalue-by-eigenvalue functional calculus as described in the frozen README.",
+      "dependencies": "The conclusion uses the matrix instance of real functional calculus, complex-linear map application, and the evaluator of the symmetric norm on the codomain.",
+      "hypotheses": "The two cfc inputs are semidefinite by M ≥ 0 and positivity of Φ. The map also acts on the square matrix cfc f M in its domain.",
+      "nonvacuity": "With the identity map at an equal positive size, the two expressions coincide for every admitted input, function and norm.",
+      "quantifiers": "The inequality is asserted for every allowed size, map, input matrix, symmetric norm and concave nonnegative function.",
+      "scope_and_credit": "The comparison is the affirmative proposition of Bourin’s Question 1. The later positive-size counterexample is credited to the pinned TrureTuring work.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aa12133c7c4547fd724d0afe6d5b9284f4f200124c30e0b4266d5fd46f34043c",
+  "repository": "lean4human/L4H-20261209-152329-33A5-BourinPositiveMapSubadditivityQ1",
+  "reviewer_operation": "site-review-Jiud3BY1L75Lerx9lV2HY3-JXWxHegtngwxpHrxMmVw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete Question 1 paragraph on page 3 of arXiv:0805.1954v1 specifies the matrix algebras and positive map, positive non-expansive sets, full inverse-image inclusion, positive semidefinite M, all symmetric norms, all nonnegative concave functions, and the displayed ≤ comparison. Page 1 identifies complex matrices and gives two-sided unitary invariance, and Section 1 identifies positivity with semidefiniteness. The frozen README and Lean statement account for all those clauses, including zero in the scalar domain and singular matrices. The statement ranges over positive sizes under the ordinary matrix-algebra convention. Question 2 starts a separate paragraph with a lifting hypothesis. The earlier congruence and sum theorems motivate the question and supply no additional premises for Question 1.",
+  "source_digest": "063e9d4943edf1d1682d03ef421435bc2159a0109db72ca0e6ed8239142a3137",
+  "target_id": "proposition"
+}
